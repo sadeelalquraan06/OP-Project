@@ -1,0 +1,11 @@
+# Data and large generated files (shared through Google Drive, not GitHub)
+data/
+datasets/*
+!datasets/.gitkeep
+*.parquet
+*.npz
+*.joblib
+
+# Python / Jupyter
+.ipynb_checkpoints/
+__pycache__/

@@ -8,3 +8,6 @@ shap
 lime
 xgboost
 jupyter
+pyarrow
+scipy
+joblib

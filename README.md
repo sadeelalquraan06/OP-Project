@@ -114,3 +114,11 @@ In Progress.
 📅 **آخر موعد للتسليم: 1/1/2027**
 
 مهم جداً نتعاون ونوثق كل خطوة ونتأكد أن جميع أجزاء المشروع متكاملة.
+
+## Part 1 - Data preparation (UNSW-NB15)
+- Script: `src/part1_data_prep.py` (runs top to bottom, Google Colab or local). Settings are in `src/config.py` (SEED = 42).
+- Raw data: download the 4 raw CSV files (`UNSW-NB15_1..4.csv`) and `NUSW-NB15_features.csv` from UNSW Canberra into `data/raw/`. Data is not stored in this repo.
+- Processed splits, `arrays.npz` and `preprocessor.joblib` are shared on the team Google Drive (ask Samira for access).
+- Label map: Normal 0, Generic 1, Exploits 2, Fuzzers 3, DoS 4, Reconnaissance 5 (emerging class). The four rare classes (Analysis, Backdoors, Shellcode, Worms) are kept in a separate file and are not used in the experiments.
+- Documentation: `reports/Part1_Team_Walkthrough_AR.docx` (step by step, Arabic) and `reports/Part1_Report_Material_EN.docx` (report material, English).
+- Part 1 results: `results/part1/ks_px.csv` (KS statistics for the P(X) scenario).
