@@ -1,0 +1,10 @@
+sttl
+sloss
+dloss
+Spkts
+dwin
+smeansz
+dmeansz
+trans_depth
+Djit
+ct_srv_dst
