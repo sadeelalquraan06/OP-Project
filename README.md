@@ -67,8 +67,10 @@ The project explores the use of optimization algorithms, feature selection, and 
 ## Submission Deadline
 January 1, 2027.
 
+
 ## Project Status
-In Progress.    
+In Progress.   
+##  Part 2 reads the splits from `datasets/splits/`. Copy `data/splits/` (arrays.npz, feature_names.json, label_map.json) from the shared Drive folder into `datasets/splits/`.
 
 
 📌 **ملخص مشروع خوارزميات التحسين – OP**
