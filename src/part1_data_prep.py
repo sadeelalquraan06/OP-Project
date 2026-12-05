@@ -3,8 +3,8 @@ Part 1 - Data preparation and shift scenarios (UNSW-NB15)
 
 Runs top to bottom (Google Colab or locally). Every section below is one step.
 
-Expected input : data/raw/UNSW-NB15_1..4.csv and data/raw/NUSW-NB15_features.csv
-Main outputs   : data/interim/*.parquet, data/splits/* (splits, arrays.npz,
+Expected input : datasets/raw/UNSW-NB15_1..4.csv and datasets/raw/NUSW-NB15_features.csv
+Main outputs   : datasets/interim/*.parquet, datasets/splits/* (splits, arrays.npz,
                  concept_drift.npz, label_map.json, feature_names.json),
                  models/preprocessor.joblib, results/part1/ks_px.csv
 """
@@ -44,7 +44,7 @@ except ImportError:
 os.makedirs(PROJECT, exist_ok=True)
 os.chdir(PROJECT)
 
-for p in ['data/raw', 'data/interim', 'data/splits', 'src', 'models', 'results/part1', 'xai_datasets']:
+for p in ['datasets/raw', 'datasets/interim', 'datasets/splits', 'src', 'models', 'results/part1', 'xai_datasets']:
     os.makedirs(p, exist_ok=True)
 print(sorted(os.listdir('.')))
 
@@ -52,9 +52,9 @@ print(sorted(os.listdir('.')))
 with open("src/config.py", "w") as f:
     f.write(
         'SEED = 42\n'
-        'RAW_DIR = "data/raw"\n'
-        'INTERIM_DIR = "data/interim"\n'
-        'SPLITS_DIR = "data/splits"\n'
+        'RAW_DIR = "datasets/raw"\n'
+        'INTERIM_DIR = "datasets/interim"\n'
+        'SPLITS_DIR = "datasets/splits"\n'
         'TIME_COL = "Stime"\n'
         'LABEL_COL = "attack_cat"\n'
     )
@@ -66,14 +66,14 @@ from config import SEED  # noqa: E402
 # ======================================================================
 # STEP 2: Check the raw files
 # ======================================================================
-for f in sorted(os.listdir('data/raw')):
-    print(f, round(os.path.getsize(f'data/raw/{f}') / 1e6, 1), "MB")
+for f in sorted(os.listdir('datasets/raw')):
+    print(f, round(os.path.getsize(f'datasets/raw/{f}') / 1e6, 1), "MB")
 
 
 # ======================================================================
 # STEP 3: Read column names from the features file
 # ======================================================================
-feat = pd.read_csv("data/raw/NUSW-NB15_features.csv", encoding="latin-1")
+feat = pd.read_csv("datasets/raw/NUSW-NB15_features.csv", encoding="latin-1")
 print(feat.shape)
 print(feat.columns.tolist())
 print(feat.to_string())
@@ -92,7 +92,7 @@ text_cols = ["srcip", "sport", "dstip", "dsport", "proto", "state", "service", "
 dfs = []
 for i in range(1, 5):
     d = pd.read_csv(
-        f"data/raw/UNSW-NB15_{i}.csv",
+        f"datasets/raw/UNSW-NB15_{i}.csv",
         header=None,
         names=names,
         dtype={c: str for c in text_cols},
@@ -163,7 +163,7 @@ for c in [c for c in df.columns if c not in skip]:
         df[c] = pd.to_numeric(df[c], errors="coerce")
         print(c, "new NaN values:", df[c].isna().sum() - before)
 
-df.to_parquet("data/interim/unsw_all.parquet", index=False)
+df.to_parquet("datasets/interim/unsw_all.parquet", index=False)
 print("Saved")
 
 
@@ -172,11 +172,11 @@ print("Saved")
 # (diagnostic checks; they document why the fill value is 0)
 # ======================================================================
 # Raw values of ct_ftp_cmd (column index 39) in each file
-raw = pd.read_csv("data/raw/UNSW-NB15_1.csv", header=None, usecols=[39], dtype=str)[39]
+raw = pd.read_csv("datasets/raw/UNSW-NB15_1.csv", header=None, usecols=[39], dtype=str)[39]
 print(raw.map(repr).value_counts().head(8))
 
 for k in [2, 3, 4]:
-    s = pd.read_csv(f"data/raw/UNSW-NB15_{k}.csv", header=None, usecols=[39], dtype=str)[39]
+    s = pd.read_csv(f"datasets/raw/UNSW-NB15_{k}.csv", header=None, usecols=[39], dtype=str)[39]
     print(k, s.map(repr).value_counts().head(4).to_dict())
 
 # Are the empty values tied to one run?
@@ -200,7 +200,7 @@ for c in ["ct_flw_http_mthd", "is_ftp_login", "ct_ftp_cmd"]:
     df[c] = df[c].fillna(0)
 
 print(df.isna().sum().sum(), "remaining NaN values")
-df.to_parquet("data/interim/unsw_clean.parquet", index=False)
+df.to_parquet("datasets/interim/unsw_clean.parquet", index=False)
 
 
 # ======================================================================
@@ -212,7 +212,7 @@ RARE = ["Analysis", "Backdoors", "Shellcode", "Worms"]
 
 # Fixed number for each class (names only, nothing computed from the data)
 label_map = {c: i for i, c in enumerate(KEEP)}
-with open("data/splits/label_map.json", "w") as f:
+with open("datasets/splits/label_map.json", "w") as f:
     json.dump({"label_map": label_map, "emerging": EMERGING, "rare": RARE}, f, indent=2)
 
 main = df[df["attack_cat"].isin(KEEP)].copy()
@@ -222,8 +222,8 @@ rare = df[df["attack_cat"].isin(RARE)].copy()
 assert len(main) + len(rare) == len(df)
 print("main:", len(main), "| rare:", len(rare), "| all:", len(df))
 
-main.to_parquet("data/splits/main_6classes.parquet", index=False)
-rare.to_parquet("data/splits/rare_classes.parquet", index=False)
+main.to_parquet("datasets/splits/main_6classes.parquet", index=False)
+rare.to_parquet("datasets/splits/rare_classes.parquet", index=False)
 
 print(label_map)
 print(pd.crosstab(main["attack_cat"], main["run"]))
@@ -247,7 +247,7 @@ val, old_test = train_test_split(temp, test_size=0.50,
 splits = {"train": train, "val": val, "old_test": old_test,
           "new": new, "old_recon_excluded": old_recon}
 for name, d in splits.items():
-    d.to_parquet(f"data/splits/{name}.parquet", index=False)
+    d.to_parquet(f"datasets/splits/{name}.parquet", index=False)
     print(name, len(d))
 
 print(pd.crosstab(train["attack_cat"], "train"))
@@ -269,9 +269,9 @@ train_s = cap_normal(train, 60000)
 val_s = cap_normal(val, 13000)
 new_s = new.groupby("attack_cat", group_keys=False).sample(frac=0.2, random_state=SEED)
 
-train_s.to_parquet("data/splits/train_s.parquet", index=False)
-val_s.to_parquet("data/splits/val_s.parquet", index=False)
-new_s.to_parquet("data/splits/new_s.parquet", index=False)
+train_s.to_parquet("datasets/splits/train_s.parquet", index=False)
+val_s.to_parquet("datasets/splits/val_s.parquet", index=False)
+new_s.to_parquet("datasets/splits/new_s.parquet", index=False)
 
 for name, d in {"train_s": train_s, "val_s": val_s, "new_s": new_s}.items():
     print(name, len(d))
@@ -315,13 +315,13 @@ def tf(d):
 
 y = lambda d: d["attack_cat"].map(label_map).to_numpy()  # noqa: E731
 
-np.savez_compressed("data/splits/arrays.npz",
+np.savez_compressed("datasets/splits/arrays.npz",
                     X_train=tf(train_s), y_train=y(train_s),
                     X_val=tf(val_s), y_val=y(val_s),
                     X_old_test=tf(old_test), y_old_test=y(old_test),
                     X_new=tf(new_s), y_new=y(new_s))
 
-with open("data/splits/feature_names.json", "w") as f:
+with open("datasets/splits/feature_names.json", "w") as f:
     json.dump(feature_names, f)
 
 # Audit: categories that appear in new but were never seen in train_s
@@ -376,10 +376,10 @@ res.to_csv("results/part1/ks_px.csv")
 # ======================================================================
 # STEP 15 (Task 5): Scenario P(Y|X) - simulated concept drift (label flipping)
 # ======================================================================
-arr = np.load("data/splits/arrays.npz")
+arr = np.load("datasets/splits/arrays.npz")
 Xtr, ytr = arr["X_train"], arr["y_train"]
 Xn, yn = arr["X_new"], arr["y_new"]
-feature_names = json.load(open("data/splits/feature_names.json"))
+feature_names = json.load(open("datasets/splits/feature_names.json"))
 
 # Most important numeric feature, from a model trained on train only
 rf = RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=SEED).fit(Xtr, ytr)
@@ -398,7 +398,7 @@ for p in [0, 15, 30, 45]:
     scen[p] = y2
     print(p, "% ->", k, "records flipped")
 
-np.savez_compressed("data/splits/concept_drift.npz", known_idx=known,
+np.savez_compressed("datasets/splits/concept_drift.npz", known_idx=known,
                     **{f"y_flip_{p}": v for p, v in scen.items()})
 
 # Evidence that drift exists: label agreement with the 5 nearest train neighbours

@@ -1,6 +1,6 @@
 SEED = 42
-RAW_DIR = "data/raw"
-INTERIM_DIR = "data/interim"
-SPLITS_DIR = "data/splits"
+RAW_DIR = "datasets/raw"
+INTERIM_DIR = "datasets/interim"
+SPLITS_DIR = "datasets/splits"
 TIME_COL = "Stime"
 LABEL_COL = "attack_cat"
