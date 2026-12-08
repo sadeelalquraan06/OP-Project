@@ -135,6 +135,8 @@ Apply a Genetic Algorithm (GA) to select relevant features and reduce the number
 - `src/create_selected_csv.py`: Generates the final selected datasets.
 - `src/verify_task7.py`: Verifies the generated datasets.
 
+- `src/ga_lambda_experiment_refactored.py`: Runs GA experiments with different fitness modes, lambda values, and random seeds.
+
 ### Final Feature Selection
 The final feature selection was performed using a Grouped Genetic Algorithm.
 
@@ -176,10 +178,49 @@ The verification checks feature columns, dataset shapes, feature values, and lab
 All four generated datasets passed verification.
 
 ### Experimental Results
-GA experiments compare the original fitness function with the rare-class fitness function using multiple random seeds.
+### Ablation Experiment - Fitness Function Comparison
 
-The results are saved under:
+The refactored Genetic Algorithm experiment supports two fitness modes:
 
-`results/part2/improved/`
+- **Original:** Optimizes Macro-F1 with a penalty based on the number of selected feature groups.
+- **Rareclass:** Optimizes Macro-F1 while giving additional importance to the minimum class F1 score.
 
-The evaluation includes Macro-F1 and minimum class F1 scores.
+The experiment is controlled using the following parameters:
+
+- `--seed`: Random seed used for reproducibility.
+- `--lambda-value`: Feature selection penalty. Supported values are 0, 0.02, 0.05, and 0.1.
+- `--fitness-mode`: Selects either `original` or `rareclass`.
+
+**Example commands:**
+
+```bash
+python src/ga_lambda_experiment_refactored.py --seed 42 --lambda-value 0.05 --fitness-mode original
+```
+
+```bash
+python src/ga_lambda_experiment_refactored.py --seed 42 --lambda-value 0.05 --fitness-mode rareclass
+```
+
+The script requires the processed training and validation arrays and their feature names. These files must be available locally under `datasets/splits/`:
+
+- `arrays.npz`
+- `feature_names.json`
+
+The experiment results are saved under:
+
+`results/part2/lambda_experiments/`
+
+#### Results - Seed 42, Lambda 0.05
+
+| Metric | Baseline | Original | Rareclass |
+|---|---:|---:|---:|
+| Macro-F1 | 0.74856 | 0.79523 | 0.79291 |
+| Minimum Class F1 | - | 0.36394 | 0.34753 |
+| Selected Groups | - | 10 | 10 |
+| Runtime (seconds) | - | 1668.77 | 721.69 |
+
+Both fitness modes improved Macro-F1 compared with the baseline.
+
+For this particular seed, the original fitness mode achieved slightly higher Macro-F1 and minimum class F1 than the rareclass mode.
+
+**Note:** Fitness values from the two modes should not be directly compared because they use different objective functions. These results represent one seed and should not be interpreted as multi-seed averages.

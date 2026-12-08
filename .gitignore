@@ -9,3 +9,9 @@ datasets/*
 # Python / Jupyter
 .ipynb_checkpoints/
 __pycache__/
+# Large generated Task 7 datasets
+results/part2/final_dataset/selected_old_test.csv
+results/part2/final_dataset/selected_new.csv
+
+# Temporary backup files
+*.bak
