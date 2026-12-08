@@ -122,3 +122,64 @@ In Progress.
 - Label map: Normal 0, Generic 1, Exploits 2, Fuzzers 3, DoS 4, Reconnaissance 5 (emerging class). The four rare classes (Analysis, Backdoors, Shellcode, Worms) are kept in a separate file and are not used in the experiments.
 - Documentation: `reports/Part1_stepBYstep_EN.docx` (step by step, English) and `reports/Part1_Report_Material_EN.docx` (report material, English).
 - Part 1 results: `results/part1/ks_px.csv` (KS statistics for the P(X) scenario).
+
+## Part 2 - Genetic Algorithm Feature Selection
+
+### Objective
+Apply a Genetic Algorithm (GA) to select relevant features and reduce the number of input features while maintaining classification performance.
+
+### Implementation
+- `src/ga_core.py`: Reusable Genetic Algorithm implementation.
+- `src/ga_feature_selection.py`: GA feature selection workflow.
+- `src/ga_feature_selection_improved.py`: Improved GA experiments.
+- `src/create_selected_csv.py`: Generates the final selected datasets.
+- `src/verify_task7.py`: Verifies the generated datasets.
+
+### Final Feature Selection
+The final feature selection was performed using a Grouped Genetic Algorithm.
+
+The initial selected feature set contained 12 encoded features. An ablation experiment was then conducted by removing `num__dtcpb`.
+
+The final feature set contains 11 encoded features. Removing `num__dtcpb` maintained approximately the same Macro-F1 performance while reducing the number of features.
+
+| Feature Set | Mean Macro-F1 | Standard Deviation |
+|---|---:|---:|
+| 12 features | 0.75527 | 0.00344 |
+| 11 features (without `num__dtcpb`) | 0.75540 | 0.00194 |
+
+The final selection is stored in:
+
+`results/part2/selected_final.json`
+
+### Generated Datasets
+Run the following command to generate the selected datasets:
+
+`python src/create_selected_csv.py`
+
+The script generates:
+- `selected_train.csv`
+- `selected_validation.csv`
+- `selected_old_test.csv`
+- `selected_new.csv`
+
+All files are saved in `results/part2/final_dataset/`.
+
+**Note:** Feature values in these CSV files are encoded and standardized using the Part 1 preprocessor. They are not raw feature values.
+
+### Dataset Verification
+Run:
+
+`python src/verify_task7.py`
+
+The verification checks feature columns, dataset shapes, feature values, and labels against the original processed arrays.
+
+All four generated datasets passed verification.
+
+### Experimental Results
+GA experiments compare the original fitness function with the rare-class fitness function using multiple random seeds.
+
+The results are saved under:
+
+`results/part2/improved/`
+
+The evaluation includes Macro-F1 and minimum class F1 scores.
