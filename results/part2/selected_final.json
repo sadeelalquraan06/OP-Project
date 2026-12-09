@@ -1,0 +1,44 @@
+{
+    "selection_method": "Grouped Genetic Algorithm",
+    "original_feature_count": 12,
+    "final_feature_count": 11,
+    "removed_feature": "num__dtcpb",
+    "selected_encoded_names": [
+        "num__sbytes",
+        "num__Dload",
+        "num__Spkts",
+        "num__Dpkts",
+        "num__dwin",
+        "num__smeansz",
+        "num__dmeansz",
+        "num__synack",
+        "num__ct_flw_http_mthd",
+        "num__ct_src_dport_ltm",
+        "num__ct_dst_src_ltm"
+    ],
+    "selected_encoded_indices": [
+        1,
+        8,
+        9,
+        10,
+        12,
+        15,
+        16,
+        24,
+        28,
+        35,
+        37
+    ],
+    "ablation_experiment": {
+        "description": "Comparison between 12 selected features and 11 features after removing dtcpb",
+        "grouped_ga_12_features": {
+            "mean_macro_f1": 0.7552705133191422,
+            "std_macro_f1": 0.003440331299124364
+        },
+        "without_dtcpb_11_features": {
+            "mean_macro_f1": 0.7554010557950204,
+            "std_macro_f1": 0.001935690657307514
+        },
+        "reason_for_removal": "Removing dtcpb maintained approximately the same Macro-F1 while reducing the number of features."
+    }
+}

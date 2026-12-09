@@ -1,3 +1,4 @@
+﻿
 import json
 import numpy as np
 import pandas as pd
@@ -5,43 +6,90 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-result_dir = ROOT / "results" / "part2" / "lambda_experiments" / "lambda_0.05_seed42_original"
-csv_dir = ROOT / "results" / "part2" / "final_dataset"
+RESULTS_DIR = ROOT / "results" / "part2"
+DATA_DIR = ROOT / "datasets" / "splits"
+CSV_DIR = RESULTS_DIR / "final_dataset"
 
-# Load GA results and selected data
-with open(result_dir / "ga_result_lambda_0.05_seed42_original.json") as f:
+JSON_PATH = RESULTS_DIR / "selected_final.json"
+ARRAYS_PATH = DATA_DIR / "arrays.npz"
+FEATURE_NAMES_PATH = DATA_DIR / "feature_names.json"
+
+# Load selected features
+with open(JSON_PATH, encoding="utf-8") as f:
     result = json.load(f)
 
-saved = np.load(
-    result_dir / "selected_data_lambda_0.05_seed42_original.npz"
-)
+selected_indices = result["selected_encoded_indices"]
+selected_features = result["selected_encoded_names"]
 
-train_df = pd.read_csv(csv_dir / "selected_train.csv")
-val_df = pd.read_csv(csv_dir / "selected_validation.csv")
+# Verify feature names and indices
+with open(FEATURE_NAMES_PATH, encoding="utf-8") as f:
+    all_feature_names = json.load(f)
 
-# Expected feature names from GA
-expected_features = [
-    name.replace("num__", "", 1)
-    for name in result["selected_encoded_names"]
-]
+assert [all_feature_names[i] for i in selected_indices] == selected_features
 
-# Check column names and order
-print("1. Training columns match:",
-      train_df.columns.tolist() == expected_features + ["label"])
+# Load original processed arrays
+data = np.load(ARRAYS_PATH)
 
-print("2. Validation columns match:",
-      val_df.columns.tolist() == expected_features + ["label"])
+datasets = {
+    "Training": ("X_train", "y_train", "selected_train.csv"),
+    "Validation": ("X_val", "y_val", "selected_validation.csv"),
+    "Old Test": ("X_old_test", "y_old_test", "selected_old_test.csv"),
+    "New": ("X_new", "y_new", "selected_new.csv"),
+}
 
-# Check training data
-print("3. Training features match:",
-      np.allclose(train_df[expected_features].values, saved["X_train"]))
+print("========== TASK 7 VERIFICATION ==========")
 
-print("4. Training labels match:",
-      np.array_equal(train_df["label"].values, saved["y_train"]))
+all_passed = True
 
-# Check validation data
-print("5. Validation features match:",
-      np.allclose(val_df[expected_features].values, saved["X_val"]))
+for name, (x_key, y_key, csv_name) in datasets.items():
 
-print("6. Validation labels match:",
-      np.array_equal(val_df["label"].values, saved["y_val"]))
+    X = data[x_key]
+    y = data[y_key]
+
+    csv_path = CSV_DIR / csv_name
+
+    if not csv_path.exists():
+        print(f"\n{name}: FAIL - CSV file not found")
+        all_passed = False
+        continue
+
+    df = pd.read_csv(csv_path)
+
+    expected_columns = selected_features + ["label"]
+
+    columns_ok = list(df.columns) == expected_columns
+    shape_ok = df.shape == (len(y), len(selected_features) + 1)
+
+    values_ok = (
+        df[selected_features].shape == X[:, selected_indices].shape
+        and np.allclose(
+            df[selected_features].to_numpy(),
+            X[:, selected_indices],
+            rtol=1e-5,
+            atol=1e-6
+        )
+    )
+
+    labels_ok = np.array_equal(
+        df["label"].to_numpy(),
+        y
+    )
+
+    passed = columns_ok and shape_ok and values_ok and labels_ok
+
+    print(f"\n{name}: {'PASS' if passed else 'FAIL'}")
+    print("Columns:", "PASS" if columns_ok else "FAIL")
+    print("Shape:", "PASS" if shape_ok else "FAIL")
+    print("Feature values:", "PASS" if values_ok else "FAIL")
+    print("Labels:", "PASS" if labels_ok else "FAIL")
+
+    if not passed:
+        all_passed = False
+
+print("\n==========================================")
+
+if all_passed:
+    print("SUCCESS: All four datasets passed verification.")
+else:
+    print("ERROR: One or more datasets failed verification.")
+    raise SystemExit(1)

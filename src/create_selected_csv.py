@@ -1,94 +1,89 @@
-
+﻿
+import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
 
-# Project root
 ROOT = Path(__file__).resolve().parents[1]
 
-# Input file
-input_path = (
-    ROOT
-    / "results"
-    / "part2"
-    / "lambda_experiments"
-    / "lambda_0.05_seed42_original"
-    / "selected_data_lambda_0.05_seed42_original.npz"
+RESULTS_DIR = ROOT / "results" / "part2"
+DATA_DIR = ROOT / "datasets" / "splits"
+OUTPUT_DIR = RESULTS_DIR / "final_dataset"
+
+JSON_PATH = RESULTS_DIR / "selected_final.json"
+ARRAYS_PATH = DATA_DIR / "arrays.npz"
+FEATURE_NAMES_PATH = DATA_DIR / "feature_names.json"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Load final selected features
+with open(JSON_PATH, encoding="utf-8") as f:
+    result = json.load(f)
+
+selected_indices = result["selected_encoded_indices"]
+selected_features = result["selected_encoded_names"]
+
+# Load all encoded feature names
+with open(FEATURE_NAMES_PATH, encoding="utf-8") as f:
+    all_feature_names = json.load(f)
+
+# Validate selected indices and names
+assert len(selected_indices) == len(selected_features)
+assert len(set(selected_indices)) == len(selected_indices)
+assert all(0 <= i < len(all_feature_names) for i in selected_indices)
+
+expected_names = [all_feature_names[i] for i in selected_indices]
+
+assert expected_names == selected_features, (
+    "Selected feature names do not match their encoded indices."
 )
 
-# Output folder
-output_dir = ROOT / "results" / "part2" / "final_dataset"
-output_dir.mkdir(parents=True, exist_ok=True)
+# Load processed datasets
+data = np.load(ARRAYS_PATH)
 
-# Selected features from GA result
-selected_features = [
-    "sttl",
-    "sloss",
-    "dloss",
-    "Spkts",
-    "dwin",
-    "smeansz",
-    "dmeansz",
-    "trans_depth",
-    "Djit",
-    "ct_srv_dst"
-]
+datasets = {
+    "train": ("X_train", "y_train"),
+    "validation": ("X_val", "y_val"),
+    "old_test": ("X_old_test", "y_old_test"),
+    "new": ("X_new", "y_new"),
+}
 
-# Load selected data
-data = np.load(input_path)
+print("========== FINAL DATASET CREATION ==========")
+print("Number of selected features:", len(selected_features))
+print("Selected features:", selected_features)
+print("Selected indices:", selected_indices)
 
-X_train = data["X_train"]
-y_train = data["y_train"]
+# Apply the same selected features to all datasets
+for dataset_name, (x_key, y_key) in datasets.items():
 
-X_val = data["X_val"]
-y_val = data["y_val"]
+    X = data[x_key]
+    y = data[y_key]
 
-# Verify dimensions
-assert X_train.shape[1] == len(selected_features)
-assert X_val.shape[1] == len(selected_features)
-assert len(X_train) == len(y_train)
-assert len(X_val) == len(y_val)
+    assert X.shape[1] == len(all_feature_names)
+    assert len(X) == len(y)
 
-# Create DataFrames
-train_df = pd.DataFrame(
-    X_train,
-    columns=selected_features
-)
-train_df["label"] = y_train
+    # Keep exactly the same feature order
+    X_selected = X[:, selected_indices]
 
-val_df = pd.DataFrame(
-    X_val,
-    columns=selected_features
-)
-val_df["label"] = y_val
+    df = pd.DataFrame(
+        X_selected,
+        columns=selected_features
+    )
 
-# Save CSV files
-train_path = output_dir / "selected_train.csv"
-val_path = output_dir / "selected_validation.csv"
+    df["label"] = y
 
-train_df.to_csv(train_path, index=False)
-val_df.to_csv(val_path, index=False)
+    output_path = OUTPUT_DIR / f"selected_{dataset_name}.csv"
 
-# Save feature names
-features_path = output_dir / "selected_features.txt"
+    df.to_csv(output_path, index=False)
 
-with open(features_path, "w") as file:
-    file.write("\n".join(selected_features))
+    print(f"\n{dataset_name}:")
+    print("Shape:", df.shape)
+    print("Saved:", output_path)
 
-# Print verification
-print("========== DATASET CREATED ==========")
-print("Training shape:", train_df.shape)
-print("Validation shape:", val_df.shape)
+# Save selected feature names separately
+features_path = OUTPUT_DIR / "selected_features.txt"
 
-print("\nTraining label distribution:")
-print(train_df["label"].value_counts().sort_index())
+with open(features_path, "w", encoding="utf-8") as f:
+    f.write("\n".join(selected_features))
 
-print("\nValidation label distribution:")
-print(val_df["label"].value_counts().sort_index())
-
-print("\nTraining file:", train_path)
-print("Validation file:", val_path)
-print("Features file:", features_path)
-
-print("\nFirst 5 training records:")
-print(train_df.head())
+print("\nAll four datasets created successfully.")

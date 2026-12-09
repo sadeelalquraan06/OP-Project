@@ -122,3 +122,105 @@ In Progress.
 - Label map: Normal 0, Generic 1, Exploits 2, Fuzzers 3, DoS 4, Reconnaissance 5 (emerging class). The four rare classes (Analysis, Backdoors, Shellcode, Worms) are kept in a separate file and are not used in the experiments.
 - Documentation: `reports/Part1_stepBYstep_EN.docx` (step by step, English) and `reports/Part1_Report_Material_EN.docx` (report material, English).
 - Part 1 results: `results/part1/ks_px.csv` (KS statistics for the P(X) scenario).
+
+## Part 2 - Genetic Algorithm Feature Selection
+
+### Objective
+Apply a Genetic Algorithm (GA) to select relevant features and reduce the number of input features while maintaining classification performance.
+
+### Implementation
+- `src/ga_core.py`: Reusable Genetic Algorithm implementation.
+- `src/ga_feature_selection.py`: GA feature selection workflow.
+- `src/ga_feature_selection_improved.py`: Improved GA experiments.
+- `src/create_selected_csv.py`: Generates the final selected datasets.
+- `src/verify_task7.py`: Verifies the generated datasets.
+
+- `src/ga_lambda_experiment_refactored.py`: Runs GA experiments with different fitness modes, lambda values, and random seeds.
+
+### Final Feature Selection
+The final feature selection was performed using a Grouped Genetic Algorithm.
+
+The initial selected feature set contained 12 encoded features. An ablation experiment was then conducted by removing `num__dtcpb`.
+
+The final feature set contains 11 encoded features. Removing `num__dtcpb` maintained approximately the same Macro-F1 performance while reducing the number of features.
+
+| Feature Set | Mean Macro-F1 | Standard Deviation |
+|---|---:|---:|
+| 12 features | 0.75527 | 0.00344 |
+| 11 features (without `num__dtcpb`) | 0.75540 | 0.00194 |
+
+The final selection is stored in:
+
+`results/part2/selected_final.json`
+
+### Generated Datasets
+Run the following command to generate the selected datasets:
+
+`python src/create_selected_csv.py`
+
+The script generates:
+- `selected_train.csv`
+- `selected_validation.csv`
+- `selected_old_test.csv`
+- `selected_new.csv`
+
+All files are saved in `results/part2/final_dataset/`.
+
+**Note:** Feature values in these CSV files are encoded and standardized using the Part 1 preprocessor. They are not raw feature values.
+
+### Dataset Verification
+Run:
+
+`python src/verify_task7.py`
+
+The verification checks feature columns, dataset shapes, feature values, and labels against the original processed arrays.
+
+All four generated datasets passed verification.
+
+### Experimental Results
+### Ablation Experiment - Fitness Function Comparison
+
+The refactored Genetic Algorithm experiment supports two fitness modes:
+
+- **Original:** Optimizes Macro-F1 with a penalty based on the number of selected feature groups.
+- **Rareclass:** Optimizes Macro-F1 while giving additional importance to the minimum class F1 score.
+
+The experiment is controlled using the following parameters:
+
+- `--seed`: Random seed used for reproducibility.
+- `--lambda-value`: Feature selection penalty. Supported values are 0, 0.02, 0.05, and 0.1.
+- `--fitness-mode`: Selects either `original` or `rareclass`.
+
+**Example commands:**
+
+```bash
+python src/ga_lambda_experiment_refactored.py --seed 42 --lambda-value 0.05 --fitness-mode original
+```
+
+```bash
+python src/ga_lambda_experiment_refactored.py --seed 42 --lambda-value 0.05 --fitness-mode rareclass
+```
+
+The script requires the processed training and validation arrays and their feature names. These files must be available locally under `datasets/splits/`:
+
+- `arrays.npz`
+- `feature_names.json`
+
+The experiment results are saved under:
+
+`results/part2/lambda_experiments/`
+
+#### Results - Seed 42, Lambda 0.05
+
+| Metric | Baseline | Original | Rareclass |
+|---|---:|---:|---:|
+| Macro-F1 | 0.74856 | 0.79523 | 0.79291 |
+| Minimum Class F1 | - | 0.36394 | 0.34753 |
+| Selected Groups | - | 10 | 10 |
+| Runtime (seconds) | - | 1668.77 | 721.69 |
+
+Both fitness modes improved Macro-F1 compared with the baseline.
+
+For this particular seed, the original fitness mode achieved slightly higher Macro-F1 and minimum class F1 than the rareclass mode.
+
+**Note:** Fitness values from the two modes should not be directly compared because they use different objective functions. These results represent one seed and should not be interpreted as multi-seed averages.

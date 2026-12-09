@@ -63,8 +63,8 @@
     "best_fitness": 0.7830394703470624,
     "selected_group_count": 10,
     "selected_encoded_column_count": 10,
-    "runtime_seconds": 717.1139609,
-    "total_generation_runtime_seconds": 716.348703,
+    "runtime_seconds": 1668.7707721,
+    "total_generation_runtime_seconds": 1667.3756241,
     "stopped_early": false,
     "generations_completed": 30,
     "ga_config": {
@@ -101,8 +101,8 @@
             "global_best_macro_f1": 0.7829605388410267,
             "global_best_minimum_class_f1": 0.3316062176165803,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 27.737762700000005,
-            "cumulative_runtime_seconds": 27.737764900000002,
+            "generation_runtime_seconds": 81.64617820000001,
+            "cumulative_runtime_seconds": 81.64618420000002,
             "no_improvement_generations": 0
         },
         {
@@ -113,8 +113,8 @@
             "global_best_macro_f1": 0.7829605388410267,
             "global_best_minimum_class_f1": 0.3316062176165803,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 27.234890800000002,
-            "cumulative_runtime_seconds": 54.9799027,
+            "generation_runtime_seconds": 89.9735205,
+            "cumulative_runtime_seconds": 171.62361770000004,
             "no_improvement_generations": 1
         },
         {
@@ -125,8 +125,8 @@
             "global_best_macro_f1": 0.7845716790810002,
             "global_best_minimum_class_f1": 0.3247863247863248,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 28.90768700000001,
-            "cumulative_runtime_seconds": 83.8877359,
+            "generation_runtime_seconds": 92.0894705,
+            "cumulative_runtime_seconds": 263.71398380000005,
             "no_improvement_generations": 0
         },
         {
@@ -137,8 +137,8 @@
             "global_best_macro_f1": 0.7867505450240416,
             "global_best_minimum_class_f1": 0.3316239316239316,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 25.273975399999998,
-            "cumulative_runtime_seconds": 109.1618672,
+            "generation_runtime_seconds": 76.98192979999999,
+            "cumulative_runtime_seconds": 340.6969427,
             "no_improvement_generations": 0
         },
         {
@@ -149,8 +149,8 @@
             "global_best_macro_f1": 0.7893333535693402,
             "global_best_minimum_class_f1": 0.3397548161120841,
             "selected_groups_global_best": 12,
-            "generation_runtime_seconds": 27.67170139999999,
-            "cumulative_runtime_seconds": 136.83376140000001,
+            "generation_runtime_seconds": 84.20294580000007,
+            "cumulative_runtime_seconds": 424.90518240000006,
             "no_improvement_generations": 0
         },
         {
@@ -161,8 +161,8 @@
             "global_best_macro_f1": 0.792644783448803,
             "global_best_minimum_class_f1": 0.35,
             "selected_groups_global_best": 13,
-            "generation_runtime_seconds": 23.307063,
-            "cumulative_runtime_seconds": 160.1409847,
+            "generation_runtime_seconds": 78.9656483,
+            "cumulative_runtime_seconds": 503.8715863,
             "no_improvement_generations": 0
         },
         {
@@ -173,8 +173,8 @@
             "global_best_macro_f1": 0.792644783448803,
             "global_best_minimum_class_f1": 0.35,
             "selected_groups_global_best": 13,
-            "generation_runtime_seconds": 21.65573900000001,
-            "cumulative_runtime_seconds": 181.7968662,
+            "generation_runtime_seconds": 68.99121459999992,
+            "cumulative_runtime_seconds": 572.8641983,
             "no_improvement_generations": 1
         },
         {
@@ -185,8 +185,8 @@
             "global_best_macro_f1": 0.7923665385365593,
             "global_best_minimum_class_f1": 0.358974358974359,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 23.2014389,
-            "cumulative_runtime_seconds": 204.9984472,
+            "generation_runtime_seconds": 71.09277380000003,
+            "cumulative_runtime_seconds": 643.9581858,
             "no_improvement_generations": 0
         },
         {
@@ -197,8 +197,8 @@
             "global_best_macro_f1": 0.7923665385365593,
             "global_best_minimum_class_f1": 0.358974358974359,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 24.875441500000022,
-            "cumulative_runtime_seconds": 229.8740226,
+            "generation_runtime_seconds": 80.72187259999998,
+            "cumulative_runtime_seconds": 724.6806434,
             "no_improvement_generations": 1
         },
         {
@@ -209,8 +209,8 @@
             "global_best_macro_f1": 0.7923665385365593,
             "global_best_minimum_class_f1": 0.358974358974359,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 23.87873719999999,
-            "cumulative_runtime_seconds": 253.7529229,
+            "generation_runtime_seconds": 73.36071330000004,
+            "cumulative_runtime_seconds": 798.0422565,
             "no_improvement_generations": 2
         },
         {
@@ -221,8 +221,8 @@
             "global_best_macro_f1": 0.7923665385365593,
             "global_best_minimum_class_f1": 0.358974358974359,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 23.73171450000001,
-            "cumulative_runtime_seconds": 277.4847946,
+            "generation_runtime_seconds": 70.88741570000002,
+            "cumulative_runtime_seconds": 868.9306724,
             "no_improvement_generations": 3
         },
         {
@@ -233,8 +233,8 @@
             "global_best_macro_f1": 0.7909865568951406,
             "global_best_minimum_class_f1": 0.348993288590604,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 22.469750799999986,
-            "cumulative_runtime_seconds": 299.9547852,
+            "generation_runtime_seconds": 71.09586050000007,
+            "cumulative_runtime_seconds": 940.0284496,
             "no_improvement_generations": 0
         },
         {
@@ -245,8 +245,8 @@
             "global_best_macro_f1": 0.7909865568951406,
             "global_best_minimum_class_f1": 0.348993288590604,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 25.697239500000023,
-            "cumulative_runtime_seconds": 325.6522269,
+            "generation_runtime_seconds": 67.7222439000002,
+            "cumulative_runtime_seconds": 1007.7515098,
             "no_improvement_generations": 1
         },
         {
@@ -257,8 +257,8 @@
             "global_best_macro_f1": 0.7909865568951406,
             "global_best_minimum_class_f1": 0.348993288590604,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 24.24070690000002,
-            "cumulative_runtime_seconds": 349.8931281,
+            "generation_runtime_seconds": 73.92321760000004,
+            "cumulative_runtime_seconds": 1081.6756619,
             "no_improvement_generations": 2
         },
         {
@@ -269,8 +269,8 @@
             "global_best_macro_f1": 0.7912627418952959,
             "global_best_minimum_class_f1": 0.3501683501683502,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 26.685318800000005,
-            "cumulative_runtime_seconds": 376.5785803,
+            "generation_runtime_seconds": 32.51392039999996,
+            "cumulative_runtime_seconds": 1114.1899776999999,
             "no_improvement_generations": 0
         },
         {
@@ -281,8 +281,8 @@
             "global_best_macro_f1": 0.7912627418952959,
             "global_best_minimum_class_f1": 0.3501683501683502,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 24.28492160000002,
-            "cumulative_runtime_seconds": 400.8636447,
+            "generation_runtime_seconds": 35.76875169999994,
+            "cumulative_runtime_seconds": 1149.9589280999999,
             "no_improvement_generations": 1
         },
         {
@@ -293,8 +293,8 @@
             "global_best_macro_f1": 0.7912627418952959,
             "global_best_minimum_class_f1": 0.3501683501683502,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 24.261432500000012,
-            "cumulative_runtime_seconds": 425.1252816,
+            "generation_runtime_seconds": 35.013853100000006,
+            "cumulative_runtime_seconds": 1184.9730393,
             "no_improvement_generations": 2
         },
         {
@@ -305,8 +305,8 @@
             "global_best_macro_f1": 0.7912627418952959,
             "global_best_minimum_class_f1": 0.3501683501683502,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 24.732680000000016,
-            "cumulative_runtime_seconds": 449.8580987,
+            "generation_runtime_seconds": 35.639203799999905,
+            "cumulative_runtime_seconds": 1220.6125975,
             "no_improvement_generations": 3
         },
         {
@@ -317,8 +317,8 @@
             "global_best_macro_f1": 0.7912627418952959,
             "global_best_minimum_class_f1": 0.3501683501683502,
             "selected_groups_global_best": 9,
-            "generation_runtime_seconds": 20.040711199999976,
-            "cumulative_runtime_seconds": 469.898982,
+            "generation_runtime_seconds": 30.856302799999867,
+            "cumulative_runtime_seconds": 1251.4769010999998,
             "no_improvement_generations": 4
         },
         {
@@ -329,8 +329,8 @@
             "global_best_macro_f1": 0.7938897887238379,
             "global_best_minimum_class_f1": 0.3648424543946932,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 26.446460299999956,
-            "cumulative_runtime_seconds": 496.34564380000006,
+            "generation_runtime_seconds": 49.56223509999995,
+            "cumulative_runtime_seconds": 1301.0393451,
             "no_improvement_generations": 0
         },
         {
@@ -341,8 +341,8 @@
             "global_best_macro_f1": 0.7938897887238379,
             "global_best_minimum_class_f1": 0.3648424543946932,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 24.160962799999993,
-            "cumulative_runtime_seconds": 520.5067802,
+            "generation_runtime_seconds": 63.19754839999996,
+            "cumulative_runtime_seconds": 1364.2379494,
             "no_improvement_generations": 1
         },
         {
@@ -353,8 +353,8 @@
             "global_best_macro_f1": 0.7938897887238379,
             "global_best_minimum_class_f1": 0.3648424543946932,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 23.487714199999914,
-            "cumulative_runtime_seconds": 543.9946716000001,
+            "generation_runtime_seconds": 43.10498269999994,
+            "cumulative_runtime_seconds": 1407.6652961,
             "no_improvement_generations": 2
         },
         {
@@ -365,8 +365,8 @@
             "global_best_macro_f1": 0.7938897887238379,
             "global_best_minimum_class_f1": 0.3648424543946932,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 24.69716530000005,
-            "cumulative_runtime_seconds": 568.6920091000001,
+            "generation_runtime_seconds": 38.778591100000085,
+            "cumulative_runtime_seconds": 1446.4491922999998,
             "no_improvement_generations": 3
         },
         {
@@ -377,8 +377,8 @@
             "global_best_macro_f1": 0.7953218967599764,
             "global_best_minimum_class_f1": 0.3624161073825503,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 24.413439100000005,
-            "cumulative_runtime_seconds": 593.105595,
+            "generation_runtime_seconds": 37.61636290000001,
+            "cumulative_runtime_seconds": 1484.0659636999999,
             "no_improvement_generations": 0
         },
         {
@@ -389,8 +389,8 @@
             "global_best_macro_f1": 0.7953218967599764,
             "global_best_minimum_class_f1": 0.3624161073825503,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 22.15895499999999,
-            "cumulative_runtime_seconds": 615.2646844,
+            "generation_runtime_seconds": 34.58853260000001,
+            "cumulative_runtime_seconds": 1518.6550522,
             "no_improvement_generations": 1
         },
         {
@@ -401,8 +401,8 @@
             "global_best_macro_f1": 0.7953218967599764,
             "global_best_minimum_class_f1": 0.3624161073825503,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 25.45124629999998,
-            "cumulative_runtime_seconds": 640.7161545,
+            "generation_runtime_seconds": 37.97560240000007,
+            "cumulative_runtime_seconds": 1556.6309489,
             "no_improvement_generations": 2
         },
         {
@@ -413,8 +413,8 @@
             "global_best_macro_f1": 0.7953218967599764,
             "global_best_minimum_class_f1": 0.3624161073825503,
             "selected_groups_global_best": 11,
-            "generation_runtime_seconds": 23.063138200000026,
-            "cumulative_runtime_seconds": 663.7794967,
+            "generation_runtime_seconds": 35.87001959999998,
+            "cumulative_runtime_seconds": 1592.5014632999998,
             "no_improvement_generations": 3
         },
         {
@@ -425,8 +425,8 @@
             "global_best_macro_f1": 0.795234592298282,
             "global_best_minimum_class_f1": 0.3639398998330551,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 25.318489,
-            "cumulative_runtime_seconds": 689.0981657,
+            "generation_runtime_seconds": 36.72419530000002,
+            "cumulative_runtime_seconds": 1629.226027,
             "no_improvement_generations": 0
         },
         {
@@ -437,8 +437,8 @@
             "global_best_macro_f1": 0.795234592298282,
             "global_best_minimum_class_f1": 0.3639398998330551,
             "selected_groups_global_best": 10,
-            "generation_runtime_seconds": 27.262220100000036,
-            "cumulative_runtime_seconds": 716.3606209,
+            "generation_runtime_seconds": 38.510517100000015,
+            "cumulative_runtime_seconds": 1667.7368079,
             "no_improvement_generations": 1
         }
     ]
