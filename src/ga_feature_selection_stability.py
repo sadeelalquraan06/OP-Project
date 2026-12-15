@@ -225,15 +225,21 @@ for chromosome in population:
         chromosome[rng.integers(0, N_GROUPS)] = 1
 
 
-print("\nInitial Population:")
-print("Population shape:", population.shape)
+print("\n========== INITIAL POPULATION ==========")
+print("Population Shape:", population.shape)
 
 for i, chromosome in enumerate(population):
+    selected = [
+        group_names[j]
+        for j in range(N_GROUPS)
+        if chromosome[j] == 1
+    ]
 
-    print(
-        f"Chromosome {i + 1}: "
-        f"{int(chromosome.sum())} selected groups"
-    )
+    print(f"\nIndividual {i + 1}")
+    print("Chromosome:", "".join(map(str, chromosome)))
+    print("Genes:", chromosome.tolist())
+    print("Selected Groups:", int(chromosome.sum()))
+    print("Selected Feature Names:", selected)
 
 
 # =====================================================
@@ -247,21 +253,17 @@ print("\n========== INITIAL POPULATION EVALUATION ==========")
 for i, chromosome in enumerate(population):
 
     fitness, f1 = evaluate(chromosome)
-
     fitness_scores.append(fitness)
 
     selected_count = int(chromosome.sum())
+    penalty = LAMBDA * (selected_count / N_GROUPS)
 
-    penalty = LAMBDA * (
-        selected_count / N_GROUPS
-    )
-
-    print(f"\nChromosome {i + 1}")
+    print(f"\nIndividual {i + 1}")
+    print("Chromosome:", "".join(map(str, chromosome)))
     print("Selected Groups:", selected_count)
     print("Macro-F1:", round(f1, 4))
     print("Penalty:", round(penalty, 4))
     print("Fitness:", round(fitness, 4))
-
 
 fitness_scores = np.array(fitness_scores)
 
@@ -307,7 +309,10 @@ for generation in range(2, NUM_GENERATIONS + 1):
     # Selection: Tournament
     # -----------------------------
 
+    print(f"\n========== SELECTION: GENERATION {generation} ==========")
+
     parents = []
+    parent_indices = []
 
     for i in range(POPULATION_SIZE):
 
@@ -318,19 +323,34 @@ for generation in range(2, NUM_GENERATIONS + 1):
         )
 
         competitors_fitness = fitness_scores[competitors]
+        winner_index = competitors[np.argmax(competitors_fitness)]
 
-        winner_index = competitors[
-            np.argmax(competitors_fitness)
-        ]
+        print(f"\nTournament {i + 1}")
+        for competitor in competitors:
+            print(
+                f"Individual {competitor + 1} | "
+                f"Fitness: {fitness_scores[competitor]:.4f}"
+            )
+
+        print("Winner: Individual", winner_index + 1)
 
         parents.append(population[winner_index].copy())
+        parent_indices.append(winner_index)
 
     parents = np.array(parents)
 
+    print("\nSelected Parents:")
+    for i, parent in enumerate(parents):
+        print(
+            f"Parent {i + 1} (Individual {parent_indices[i] + 1}): "
+            f"{''.join(map(str, parent))}"
+        )
 
     # -----------------------------
     # Crossover: Single Point
     # -----------------------------
+
+    print(f"\n========== CROSSOVER: GENERATION {generation} ==========")
 
     offspring = []
 
@@ -339,96 +359,146 @@ for generation in range(2, NUM_GENERATIONS + 1):
         parent1 = parents[i]
         parent2 = parents[i + 1]
 
+        print(f"\nParent Pair {i // 2 + 1}")
+        print("Parent 1:", ''.join(map(str, parent1)))
+        print("Parent 2:", ''.join(map(str, parent2)))
+
         if rng.random() < CROSSOVER_RATE:
 
             point = rng.integers(1, N_GROUPS)
 
-            child1 = np.concatenate([
-                parent1[:point],
-                parent2[point:]
-            ])
+            child1 = np.concatenate([parent1[:point], parent2[point:]])
+            child2 = np.concatenate([parent2[:point], parent1[point:]])
 
-            child2 = np.concatenate([
-                parent2[:point],
-                parent1[point:]
-            ])
+            print("Crossover Applied: YES")
+            print("Crossover Point:", point)
+            print("Child 1 composition: Parent 1 before cut + Parent 2 after cut")
+            print("Child 2 composition: Parent 2 before cut + Parent 1 after cut")
 
         else:
 
             child1 = parent1.copy()
             child2 = parent2.copy()
 
+            print("Crossover Applied: NO")
+            print("Children are copies of their respective parents.")
+
+        print("Child 1:", ''.join(map(str, child1)))
+        print("Child 2:", ''.join(map(str, child2)))
+
         offspring.append(child1)
         offspring.append(child2)
 
     offspring = np.array(offspring)
 
-
     # -----------------------------
     # Mutation
     # -----------------------------
 
-    for child in offspring:
+    print(f"\n========== MUTATION: GENERATION {generation} ==========")
+    print(f"Mutation probability per gene: {MUTATION_RATE:.5f}")
 
-        mutation_mask = (
-            rng.random(N_GROUPS) < MUTATION_RATE
-        )
+    for i, child in enumerate(offspring):
+
+        before = child.copy()
+        mutation_mask = rng.random(N_GROUPS) < MUTATION_RATE
+        mutated_indices = np.where(mutation_mask)[0]
 
         child[mutation_mask] = 1 - child[mutation_mask]
 
+        forced_index = None
         if child.sum() == 0:
-            child[rng.integers(0, N_GROUPS)] = 1
+            forced_index = rng.integers(0, N_GROUPS)
+            child[forced_index] = 1
 
+        print(f"\nChild {i + 1}")
+        print("Before Mutation:", ''.join(map(str, before)))
+
+        if len(mutated_indices) == 0:
+            print("Mutation: No genes changed.")
+        else:
+            print("Mutation changes:")
+            for gene_index in mutated_indices:
+                print(
+                    f"Gene {gene_index + 1}: "
+                    f"{before[gene_index]} -> {child[gene_index]}"
+                )
+
+        if forced_index is not None:
+            print(
+                "Empty chromosome correction: "
+                f"Gene {forced_index + 1} changed to 1"
+            )
+
+        print("After Mutation:", ''.join(map(str, child)))
 
     # -----------------------------
     # Evaluate Offspring
     # -----------------------------
 
+    print(f"\n========== OFFSPRING EVALUATION: GENERATION {generation} ==========")
+
     new_fitness_scores = []
 
-    for chromosome in offspring:
-
+    for i, chromosome in enumerate(offspring):
         fitness, f1 = evaluate(chromosome)
-
         new_fitness_scores.append(fitness)
+        print(
+            f"Child {i + 1} | Selected Groups: {int(chromosome.sum())} | "
+            f"Macro-F1: {f1:.4f} | Fitness: {fitness:.4f}"
+        )
 
     new_fitness_scores = np.array(new_fitness_scores)
 
+    # -----------------------------
+    # Elitism: Keep Best 2 from Previous Population
+    # -----------------------------
 
-    # -----------------------------
-    # Elitism
-    # Keep Best 2 from Previous Population
-    # -----------------------------
+    print(f"\n========== ELITISM: GENERATION {generation} ==========")
 
     elite_indices = np.argsort(fitness_scores)[-ELITE_SIZE:]
-
     elites = population[elite_indices].copy()
     elite_fitness = fitness_scores[elite_indices].copy()
 
     worst_indices = np.argsort(new_fitness_scores)[:ELITE_SIZE]
 
+    print("Best individuals carried forward:")
+    for index, elite in zip(elite_indices, elites):
+        print(
+            f"Previous Individual {index + 1} | "
+            f"Fitness: {fitness_scores[index]:.4f} | "
+            f"Chromosome: {''.join(map(str, elite))}"
+        )
+
+    print("Replacing offspring positions:", (worst_indices + 1).tolist())
+
     offspring[worst_indices] = elites
     new_fitness_scores[worst_indices] = elite_fitness
 
+    # -----------------------------
+    # Display New Generation
+    # -----------------------------
+
+    print(f"\n========== NEW GENERATION {generation} ==========")
+
+    for i, chromosome in enumerate(offspring):
+        print(
+            f"Individual {i + 1} | "
+            f"Fitness: {new_fitness_scores[i]:.4f} | "
+            f"Genes: {''.join(map(str, chromosome))} | "
+            f"Selected Groups: {int(chromosome.sum())}"
+        )
 
     # -----------------------------
     # Update Global Best
     # -----------------------------
 
     generation_best_index = np.argmax(new_fitness_scores)
-
-    generation_best_fitness = (
-        new_fitness_scores[generation_best_index]
-    )
+    generation_best_fitness = new_fitness_scores[generation_best_index]
 
     if generation_best_fitness > global_best_fitness:
-
         global_best_fitness = generation_best_fitness
-
-        global_best_chromosome = (
-            offspring[generation_best_index].copy()
-        )
-
+        global_best_chromosome = offspring[generation_best_index].copy()
 
     # -----------------------------
     # Record Generation History
@@ -438,11 +508,8 @@ for generation in range(2, NUM_GENERATIONS + 1):
         "gen": generation,
         "best": float(new_fitness_scores.max()),
         "mean": float(new_fitness_scores.mean()),
-        "n_groups": int(
-            offspring[generation_best_index].sum()
-        )
+        "n_groups": int(offspring[generation_best_index].sum())
     })
-
 
     # -----------------------------
     # Move to Next Generation
@@ -451,23 +518,12 @@ for generation in range(2, NUM_GENERATIONS + 1):
     population = offspring.copy()
     fitness_scores = new_fitness_scores.copy()
 
-
-    print(f"\nGeneration {generation}")
-    print(
-        "Best Fitness:",
-        round(generation_best_fitness, 4)
-    )
-    print(
-        "Selected Groups:",
-        int(offspring[generation_best_index].sum())
-    )
-    print(
-        "Global Best Fitness:",
-        round(global_best_fitness, 4)
-    )
+    print(f"\nGeneration {generation} Summary")
+    print("Best Fitness:", round(generation_best_fitness, 4))
+    print("Selected Groups:", int(offspring[generation_best_index].sum()))
+    print("Global Best Fitness:", round(global_best_fitness, 4))
 
 
-# =====================================================
 # 10. Final Result
 # =====================================================
 
