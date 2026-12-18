@@ -1,0 +1,243 @@
+{
+    "selected_group_indices": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        15,
+        32
+    ],
+    "selected_group_names": [
+        "dbytes",
+        "sttl",
+        "sloss",
+        "dloss",
+        "Dload",
+        "smeansz",
+        "ct_srv_dst"
+    ],
+    "selected_encoded_indices": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        15,
+        32
+    ],
+    "selected_encoded_names": [
+        "num__dbytes",
+        "num__sttl",
+        "num__sloss",
+        "num__dloss",
+        "num__Dload",
+        "num__smeansz",
+        "num__ct_srv_dst"
+    ],
+    "baseline_macro_f1": 0.7492091432656068,
+    "best_macro_f1": 0.7772381165605362,
+    "best_fitness": 0.7601649458288289,
+    "selected_group_count": 7,
+    "original_group_count": 41,
+    "selected_encoded_column_count": 7,
+    "original_encoded_column_count": 192,
+    "ga_config": {
+        "population_size": 30,
+        "generations": 30,
+        "tournament_size": 3,
+        "crossover_rate": 0.8,
+        "crossover_method": "Uniform",
+        "mutation_rate": 0.024390243902439025,
+        "elite_size": 2,
+        "lambda": 0.1,
+        "random_seed": 21,
+        "classifier": "RandomForestClassifier",
+        "n_estimators": 50,
+        "evaluation_metric": "Macro-F1",
+        "chromosome_length": 41,
+        "selection_unit": "Original feature groups"
+    },
+    "history": [
+        {
+            "gen": 1,
+            "best": 0.707696240794547,
+            "mean": 0.6842448709968975,
+            "n_groups": 16
+        },
+        {
+            "gen": 2,
+            "best": 0.724648189435453,
+            "mean": 0.6973548579629338,
+            "n_groups": 14
+        },
+        {
+            "gen": 3,
+            "best": 0.7341801629306368,
+            "mean": 0.7054215038291345,
+            "n_groups": 13
+        },
+        {
+            "gen": 4,
+            "best": 0.7341801629306368,
+            "mean": 0.7140348324615606,
+            "n_groups": 13
+        },
+        {
+            "gen": 5,
+            "best": 0.7348975551683163,
+            "mean": 0.7190822622305842,
+            "n_groups": 12
+        },
+        {
+            "gen": 6,
+            "best": 0.7393504990802391,
+            "mean": 0.7254411163970421,
+            "n_groups": 10
+        },
+        {
+            "gen": 7,
+            "best": 0.7398147137397431,
+            "mean": 0.7306619984954638,
+            "n_groups": 12
+        },
+        {
+            "gen": 8,
+            "best": 0.7438816763783075,
+            "mean": 0.7325997176561884,
+            "n_groups": 10
+        },
+        {
+            "gen": 9,
+            "best": 0.7438816763783075,
+            "mean": 0.7337021150898221,
+            "n_groups": 10
+        },
+        {
+            "gen": 10,
+            "best": 0.7454343462786264,
+            "mean": 0.7347928735601436,
+            "n_groups": 8
+        },
+        {
+            "gen": 11,
+            "best": 0.7454343462786264,
+            "mean": 0.737542696814781,
+            "n_groups": 8
+        },
+        {
+            "gen": 12,
+            "best": 0.750985088749112,
+            "mean": 0.7374182044040742,
+            "n_groups": 8
+        },
+        {
+            "gen": 13,
+            "best": 0.7601649458288289,
+            "mean": 0.7407586285647209,
+            "n_groups": 7
+        },
+        {
+            "gen": 14,
+            "best": 0.7601649458288289,
+            "mean": 0.7429102627096573,
+            "n_groups": 7
+        },
+        {
+            "gen": 15,
+            "best": 0.7601649458288289,
+            "mean": 0.7460361572761616,
+            "n_groups": 7
+        },
+        {
+            "gen": 16,
+            "best": 0.7601649458288289,
+            "mean": 0.7463470824058753,
+            "n_groups": 7
+        },
+        {
+            "gen": 17,
+            "best": 0.7601649458288289,
+            "mean": 0.748561719877633,
+            "n_groups": 7
+        },
+        {
+            "gen": 18,
+            "best": 0.7601649458288289,
+            "mean": 0.7490251274043332,
+            "n_groups": 7
+        },
+        {
+            "gen": 19,
+            "best": 0.7601649458288289,
+            "mean": 0.7516245212545687,
+            "n_groups": 7
+        },
+        {
+            "gen": 20,
+            "best": 0.7601649458288289,
+            "mean": 0.7472979853411678,
+            "n_groups": 7
+        },
+        {
+            "gen": 21,
+            "best": 0.7601649458288289,
+            "mean": 0.7516624513357679,
+            "n_groups": 7
+        },
+        {
+            "gen": 22,
+            "best": 0.7601649458288289,
+            "mean": 0.7491078947963723,
+            "n_groups": 7
+        },
+        {
+            "gen": 23,
+            "best": 0.7601649458288289,
+            "mean": 0.7503499319706812,
+            "n_groups": 7
+        },
+        {
+            "gen": 24,
+            "best": 0.7601649458288289,
+            "mean": 0.7509543850967065,
+            "n_groups": 7
+        },
+        {
+            "gen": 25,
+            "best": 0.7601649458288289,
+            "mean": 0.7509390301186254,
+            "n_groups": 7
+        },
+        {
+            "gen": 26,
+            "best": 0.7601649458288289,
+            "mean": 0.75020960449752,
+            "n_groups": 7
+        },
+        {
+            "gen": 27,
+            "best": 0.7601649458288289,
+            "mean": 0.7509865737908485,
+            "n_groups": 7
+        },
+        {
+            "gen": 28,
+            "best": 0.7601649458288289,
+            "mean": 0.7525016520303005,
+            "n_groups": 7
+        },
+        {
+            "gen": 29,
+            "best": 0.7601649458288289,
+            "mean": 0.7530850882555699,
+            "n_groups": 7
+        },
+        {
+            "gen": 30,
+            "best": 0.7601649458288289,
+            "mean": 0.7520115101678839,
+            "n_groups": 7
+        }
+    ]
+}
