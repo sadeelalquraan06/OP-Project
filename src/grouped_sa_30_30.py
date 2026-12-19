@@ -1,6 +1,7 @@
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,7 @@ N_ITERATIONS = 900
 INITIAL_TEMPERATURE = 1.0
 FINAL_TEMPERATURE = 0.001
 
-LAMBDA = 0.1
+LAMBDA = 0.05
 RF_ESTIMATORS = 50
 
 
@@ -109,7 +110,7 @@ print(f"Random seed: {RANDOM_SEED}")
 
 OUTPUT_DIR = (
     ROOT / "results" / "part2"
-    / "sa_30_30" / f"seed_{RANDOM_SEED}"
+    / "sa_30_30_lambda005" / f"seed_{RANDOM_SEED}"
 )
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -207,6 +208,8 @@ def evaluate(position):
 # ============================================================
 # 8. Initialize solution
 # ============================================================
+
+optimization_start_time = time.perf_counter()
 
 current_position = rng.integers(0, 2, size=N_GROUPS)
 
@@ -371,6 +374,29 @@ np.savez_compressed(
     selected_indices=selected_encoded_indices,
     selected_group_indices=selected_group_indices
 )
+
+# Runtime includes SA initialization, optimization, and saving final artifacts.
+# Data loading and baseline model evaluation are intentionally excluded.
+optimization_runtime_seconds = time.perf_counter() - optimization_start_time
+
+RUNTIME_PATH = OUTPUT_DIR / "runtime.json"
+
+runtime_result = {
+    "algorithm": "Grouped Simulated Annealing",
+    "seed": RANDOM_SEED,
+    "runtime_seconds": float(optimization_runtime_seconds),
+    "runtime_minutes": float(optimization_runtime_seconds / 60),
+    "runtime_scope": (
+        "SA initialization, optimization loop, and saving final result artifacts; "
+        "excludes data loading and baseline evaluation"
+    )
+}
+
+with open(RUNTIME_PATH, "w") as f:
+    json.dump(runtime_result, f, indent=4)
+
+print(f"Runtime: {optimization_runtime_seconds:.2f} seconds "
+      f"({optimization_runtime_seconds / 60:.2f} minutes)")
 
 print("\n" + "=" * 60)
 print("SIMULATED ANNEALING COMPLETED")

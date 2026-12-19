@@ -1,4 +1,4 @@
-
+import time
 import argparse
 import json
 import pickle
@@ -30,7 +30,7 @@ C2 = 1.5
 
 V_MAX = 4.0
 
-LAMBDA = 0.1
+LAMBDA = 0.05
 
 RF_ESTIMATORS = 50
 
@@ -139,7 +139,7 @@ OUTPUT_DIR = (
     ROOT
     / "results"
     / "part2"
-    / "pso_pop30_iter30"
+    / "pso_pop30_iter30_lambda005"
     / f"seed_{RANDOM_SEED}"
 )
 
@@ -385,7 +385,7 @@ def save_final_results(
 # ============================================================
 # 9. Initialize or resume PSO
 # ============================================================
-
+optimization_start_time = time.perf_counter()
 if args.resume and CHECKPOINT_PATH.exists():
 
     print("\nResuming from checkpoint...")
@@ -631,6 +631,39 @@ save_final_results(
     global_best_f1,
     history
 )
+
+# ============================================================
+# 12. Save optimization runtime
+# ============================================================
+
+optimization_runtime_seconds = (
+    time.perf_counter() - optimization_start_time
+)
+
+runtime_data = {
+    "algorithm": "Grouped Binary PSO",
+    "seed": RANDOM_SEED,
+    "optimization_runtime_seconds": optimization_runtime_seconds,
+    "optimization_runtime_minutes": optimization_runtime_seconds / 60,
+    "runtime_definition": (
+        "Includes PSO initialization, optimization loop, "
+        "and saving final results; "
+        "excludes data loading and baseline evaluation."
+    )
+}
+
+RUNTIME_PATH = OUTPUT_DIR / "runtime.json"
+
+with open(RUNTIME_PATH, "w") as f:
+    json.dump(runtime_data, f, indent=4)
+
+print(
+    f"\nOptimization Runtime: "
+    f"{optimization_runtime_seconds:.2f} seconds "
+    f"({optimization_runtime_seconds / 60:.2f} minutes)"
+)
+
+print(f"Runtime saved to: {RUNTIME_PATH}")
 
 print("\n" + "=" * 60)
 print("PSO COMPLETED")
